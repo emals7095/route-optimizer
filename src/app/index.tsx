@@ -1,6 +1,8 @@
 import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { Button, Platform, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useState } from 'react';
+
 
 import { AnimatedIcon } from '@/components/animated-icon';
 import { HintRow } from '@/components/hint-row';
@@ -29,13 +31,22 @@ function getDevMenuHint() {
 }
 
 export default function HomeScreen() {
+  const [addressCount, setAddressCount] = useState(0);
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
         <ThemedView style={styles.heroSection}>
           <AnimatedIcon />
           <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
+            Route Optimizer
+          </ThemedText>
+          <Button
+            title="Add Address"
+            onPress={() => setAddressCount(addressCount + 1)}
+          />
+
+          <ThemedText>
+            Addresses added: {addressCount}
           </ThemedText>
         </ThemedView>
 
