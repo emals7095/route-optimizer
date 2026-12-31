@@ -1,10 +1,10 @@
 import * as Device from 'expo-device';
-import { Button, Platform, StyleSheet } from 'react-native';
+import { Button, Platform, StyleSheet, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
 
 
-import { AnimatedIcon } from '@/components/animated-icon';
+
 import { HintRow } from '@/components/hint-row';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -32,17 +32,50 @@ function getDevMenuHint() {
 
 export default function HomeScreen() {
   const [addressCount, setAddressCount] = useState(0);
+  const [address, setAddress] = useState('');
+  const [addresses, setAddresses] = useState<string[]>([])
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
         <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
+          
           <ThemedText type="title" style={styles.title}>
             Route Optimizer
           </ThemedText>
+          <TextInput
+            placeholder="Enter delivery address"
+            placeholderTextColor="gray"
+            value={address}
+            onChangeText={setAddress}
+            style={{
+              borderWidth: 1,
+              borderColor: 'gray',
+              borderRadius: 8,
+              padding: 12,
+              width: '100%',
+              color: 'white',
+            
+            }}
+            />
+            <ThemedText>
+              Current address: {address}
+            </ThemedText>
+
+            {addresses.map((item, index) => (
+              <ThemedText key={index}>
+                {item}
+              </ThemedText>
+            ))}
           <Button
             title="Add Address"
-            onPress={() => setAddressCount(addressCount + 1)}
+            onPress={() => {
+              if (address.trim() === ''){
+                return;
+              }
+              setAddresses([...addresses, address]);
+              setAddress('');
+            }}
+          
           />
 
           <ThemedText>
@@ -50,21 +83,9 @@ export default function HomeScreen() {
           </ThemedText>
         </ThemedView>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+
 
         {Platform.OS === 'web' && <WebBadge />}
       </SafeAreaView>
