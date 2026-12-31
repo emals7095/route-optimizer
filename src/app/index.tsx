@@ -31,9 +31,13 @@ function getDevMenuHint() {
 }
 
 export default function HomeScreen() {
-  const [addressCount, setAddressCount] = useState(0);
   const [address, setAddress] = useState('');
-  const [addresses, setAddresses] = useState<string[]>([])
+  const [addresses, setAddresses] = useState<string[]>([]);
+  const removeAddress = (indexToRemove: number) => {
+    setAddresses(
+      addresses.filter((item, index) => index !== indexToRemove)
+    )
+  }
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
@@ -57,29 +61,42 @@ export default function HomeScreen() {
             
             }}
             />
+            <Button
+              title="Add Address"
+              onPress={() => {
+                if (address.trim() === ''){
+                  return;
+                }
+                setAddresses([...addresses, address]);
+                setAddress('');
+              }}
+            />
             <ThemedText>
               Current address: {address}
             </ThemedText>
-
             {addresses.map((item, index) => (
-              <ThemedText key={index}>
-                {item}
-              </ThemedText>
+              <ThemedView
+                key={index}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  width: '100%'
+                }}
+              >
+                <ThemedText style={{ flex: 1 }}>
+                  {item}
+                </ThemedText>
+
+                <Button
+                  title="Remove"
+                  onPress={() => removeAddress(index)}
+                  />
+              </ThemedView>
             ))}
-          <Button
-            title="Add Address"
-            onPress={() => {
-              if (address.trim() === ''){
-                return;
-              }
-              setAddresses([...addresses, address]);
-              setAddress('');
-            }}
           
-          />
 
           <ThemedText>
-            Addresses added: {addressCount}
+            Addresses added: {addresses.length}
           </ThemedText>
         </ThemedView>
 
