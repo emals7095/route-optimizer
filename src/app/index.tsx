@@ -1,5 +1,5 @@
 
-import { Button, Platform, StyleSheet, TextInput } from 'react-native';
+import { Button, Platform, ScrollView, StyleSheet, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState } from 'react';
 
@@ -57,6 +57,7 @@ export default function HomeScreen() {
             <ThemedText>
               Current address: {address}
             </ThemedText>
+            <ScrollView style={{width: '100%', height: 200}}>
             {addresses.map((item, index) => (
               <ThemedView
                 key={index}
@@ -71,8 +72,7 @@ export default function HomeScreen() {
               >
                 <ThemedText
                   style={{
-                     flex: 1,
-                     flexShrink: 1,
+                     width: '60%',
                      marginRight: 10,
                   }}
                 >
@@ -85,6 +85,7 @@ export default function HomeScreen() {
                   />
               </ThemedView>
             ))}
+            </ScrollView>
           
 
           <ThemedText>
